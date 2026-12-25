@@ -1,0 +1,29 @@
+﻿@model ardakgulproje.Models.Demirbas
+
+@{
+    ViewData["Title"] = "Demirbaş Güncelle";
+}
+
+<h3>Demirbaş Güncelle</h3>
+
+<form asp-action="DemirbasGuncelle" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label class="form-label">Seri No</label>
+        <input asp-for="SeriNo" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Demirbaş Adı</label>
+        <input asp-for="Ad" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Kategori</label>
+        <input asp-for="Kategori" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+    <a href="/Admin/Index" class="btn btn-secondary">İptal</a>
+</form>

@@ -1,0 +1,71 @@
+﻿@model IEnumerable<ardakgulproje.Models.Kullanici>
+
+@{
+    ViewData["Title"] = "Kullanıcı Onayları";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Kullanıcı Onayları & Belgeler</h2>
+        <a asp-action="Index" class="btn btn-secondary">Demirbaş Listesine Dön</a>
+    </div>
+
+    <table class="table table-bordered table-striped align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Ad Soyad</th>
+                <th>E-posta</th>
+                <th>Rol</th>
+                <th>Onay Durumu</th>
+                <th>Belge</th>
+                <th>İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var k in Model)
+            {
+                <tr>
+                    <td>@k.AdSoyad</td>
+                    <td>@k.Eposta</td>
+                    <td>@k.Rol</td>
+                    <td>
+                        @if (k.OnayDurumu == "Approved")
+                        {
+                            <span class="badge bg-success">Onaylandı</span>
+                        }
+                        else if (k.OnayDurumu == "Rejected")
+                        {
+                            <span class="badge bg-danger">Reddedildi</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Beklemede</span>
+                        }
+                    </td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(k.BelgeYolu))
+                        {
+                            <a href="@k.BelgeYolu" target="_blank">@k.BelgeAdi</a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Yok</span>
+                        }
+                    </td>
+                    <td>
+                        <form asp-action="KullaniciDurumGuncelle" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@k.Id" />
+                            <input type="hidden" name="durum" value="Approved" />
+                            <button type="submit" class="btn btn-sm btn-success">Onayla</button>
+                        </form>
+                        <form asp-action="KullaniciDurumGuncelle" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@k.Id" />
+                            <input type="hidden" name="durum" value="Rejected" />
+                            <button type="submit" class="btn btn-sm btn-danger">Reddet</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

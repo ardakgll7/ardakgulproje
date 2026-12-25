@@ -1,0 +1,115 @@
+﻿@model ardakgulproje.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Ana Sayfa - Dashboard";
+}
+
+<div class="container mt-4">
+    
+    <div class="p-5 mb-4 bg-dark text-white rounded-3 shadow-sm">
+        <div class="container-fluid py-2">
+            <h1 class="display-6 fw-bold">Kurumsal Zimmet Takip Sistemi</h1>
+            <p class="col-md-8 fs-5">
+                Şirket demirbaşlarını, personel zimmetlerini ve arıza bildirimlerini tek merkezden yönetin.
+            </p>
+            <a asp-controller="Admin" asp-action="Index" class="btn btn-primary btn-lg me-2">Demirbaş Listesine Git</a>
+            <a asp-controller="Admin" asp-action="DemirbasEkle" class="btn btn-outline-light btn-lg">+ Yeni Demirbaş Ekle</a>
+        </div>
+    </div>
+
+    
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title">Toplam Demirbaş</h6>
+                    <h2 class="fw-bold mb-0">@Model.ToplamDemirbas</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title">Zimmetli</h6>
+                    <h2 class="fw-bold mb-0">@Model.ZimmetliDemirbas</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-info shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title">Boşta (Müsait)</h6>
+                    <h2 class="fw-bold mb-0">@Model.BostaDemirbas</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title">Arıza Bildirimleri</h6>
+                    <h2 class="fw-bold mb-0">@Model.ToplamAriza</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Demirbaş Yönetimi</h5>
+                    <p class="card-text text-muted">Tüm demirbaşları listeleyin, filtreleyin, Excel/PDF olarak dışa aktarın ve güncelleyin.</p>
+                    <a asp-controller="Admin" asp-action="Index" class="btn btn-primary btn-sm">Listeye Git</a>
+                    <a asp-controller="Admin" asp-action="DemirbasEkle" class="btn btn-outline-secondary btn-sm ms-1">Yeni Ekle</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Arıza Bildirimleri</h5>
+                    <p class="card-text text-muted">Personeller tarafından bildirilen arıza kayıtlarını inceleyin ve takip edin.</p>
+                    <a asp-controller="Admin" asp-action="Arizalar" class="btn btn-warning btn-sm">Arızaları Gör</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Silinen Kayıtlar</h5>
+                    <p class="card-text text-muted">Soft Delete ile geçici olarak silinen demirbaşları görüntüleyin ve geri yükleyin.</p>
+                    <a asp-controller="Admin" asp-action="Silinenler" class="btn btn-secondary btn-sm">Silinenlere Git</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="card shadow-sm">
+        <div class="card-header bg-white fw-bold">Son Eklenen 5 Demirbaş</div>
+        <div class="card-body p-0">
+            <table class="table table-striped mb-0">
+                <thead>
+                    <tr>
+                        <th>Seri No</th>
+                        <th>Ad</th>
+                        <th>Kategori</th>
+                        <th>Durum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.SonEklenenler)
+                    {
+                        <tr>
+                            <td>@item.SeriNo</td>
+                            <td>@item.Ad</td>
+                            <td>@item.Kategori</td>
+                            <td>@(item.ZimmetliMi ? "Zimmetli" : "Boşta")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

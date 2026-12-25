@@ -1,0 +1,136 @@
+﻿@model IEnumerable<ardakgulproje.Models.Demirbas>
+
+@{
+    ViewData["Title"] = "Demirbaş Takip & Yönetim";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Kurumsal Demirbaş Listesi</h2>
+        <a asp-action="DemirbasEkle" class="btn btn-success">+ Yeni Demirbaş Ekle</a>
+        <a href="/Admin/Silinenler" class="btn btn-secondary">Silinen Kayıtlar</a>
+        <a href="/Admin/Arizalar" class="btn btn-warning">Arıza Bildirimleri</a>
+        <a href="/Admin/KullaniciEkle" class="btn btn-info text-white">+ Kullanıcı Ekle</a>
+    </div>
+    <form method="get" asp-action="Index" class="card card-body mb-3 shadow-sm">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label mb-1">Arama (Ad / Seri No)</label>
+                <input type="text" name="arama" value="@ViewBag.Arama" class="form-control" placeholder="Örn: Laptop, 123..." />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label mb-1">Kategori</label>
+                <select name="kategori" class="form-select">
+                    <option value="">Tümü</option>
+                    @if (ViewBag.Kategoriler != null)
+                    {
+                        foreach (var kat in ViewBag.Kategoriler)
+                        {
+                            <option value="@kat" selected="@(ViewBag.SeciliKategori == kat)">@kat</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label mb-1">Zimmet Durumu</label>
+                <select name="durum" class="form-select">
+                    <option value="">Tümü</option>
+                    <option value="Zimmetli" selected="@(ViewBag.SeciliDurum == "Zimmetli")">Zimmetli</option>
+                    <option value="Bosta" selected="@(ViewBag.SeciliDurum == "Bosta")">Boşta</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-1">
+                <button type="submit" class="btn btn-primary w-100">Filtrele</button>
+                <a asp-action="Index" class="btn btn-outline-secondary w-100">Temizle</a>
+            </div>
+        </div>
+    </form>
+
+    <p class="text-muted mb-2">Toplam <strong>@Model.Count()</strong> kayıt listeleniyor.</p>
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <p class="text-muted mb-0">Toplam <strong>@Model.Count()</strong> kayıt listeleniyor.</p>
+        <div class="d-flex gap-2">
+            <a asp-action="ExcelIndir"
+               asp-route-arama="@ViewBag.Arama"
+               asp-route-kategori="@ViewBag.SeciliKategori"
+               asp-route-durum="@ViewBag.SeciliDurum"
+               class="btn btn-sm btn-success">Excel İndir (.xlsx)</a>
+
+            <a asp-action="PdfIndir"
+               asp-route-arama="@ViewBag.Arama"
+               asp-route-kategori="@ViewBag.SeciliKategori"
+               asp-route-durum="@ViewBag.SeciliDurum"
+               class="btn btn-sm btn-danger">PDF Rapor İndir</a>
+        </div>
+    </div>
+    <table class="table table-bordered table-striped align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Seri No</th>
+                <th>Demirbaş Adı</th>
+                <th>Kategori</th>
+                <th>Zimmet Durumu</th>
+                <th>Durum</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                var aktifZimmet = item.Zimmetler?.FirstOrDefault(z => z.AktifMi);
+                <tr>
+                    <td>@item.SeriNo</td>
+                    <td>@item.Ad</td>
+                    <td>@item.Kategori</td>
+                    <td>
+                        @if (item.HurdaMi)
+                        {
+                            <span class="badge bg-secondary">Hurda</span>
+                        }
+                        else if (item.ZimmetliMi && aktifZimmet != null)
+                        {
+                            <span class="badge bg-primary">Zimmetli: @aktifZimmet.Kullanici?.AdSoyad</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">Boşta</span>
+                        }
+                    </td>
+                    <td>@(item.HurdaMi ? "Hurda" : "Aktif")</td>
+                    <td>
+                        @if (!item.HurdaMi)
+                        {
+                            @if (!item.ZimmetliMi)
+                            {
+                                <a asp-action="ZimmetAta" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white">Zimmetle</a>
+                            }
+                            else
+                            {
+                                <form asp-action="ZimmetIadeEt" method="post" class="d-inline">
+                                    <input type="hidden" name="demirbasId" value="@item.Id" />
+                                    <button type="submit" class="btn btn-sm btn-warning">Zimmeti Kaldır</button>
+                                </form>
+                            }
+
+                            <a asp-action="DemirbasGuncelle" asp-route-id="@item.Id" class="btn btn-sm btn-primary">Güncelle</a>
+
+                            <form asp-action="Sil" method="post" class="d-inline" onsubmit="return confirm('Bu kaydı silmek istediğinize emin misiniz?');">
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="6" class="text-center py-4 text-muted">
+                        Arama kriterlerinize uygun kayıt bulunamadı.
+                        <a asp-action="Index" class="btn btn-sm btn-outline-secondary ms-2">Filtreyi Temizle</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

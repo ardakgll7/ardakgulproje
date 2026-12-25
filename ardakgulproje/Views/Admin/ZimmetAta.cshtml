@@ -1,0 +1,32 @@
+﻿@model ardakgulproje.Models.Demirbas
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">Zimmet Atama - @Model.Ad</h4>
+                </div>
+                <div class="card-body">
+                    <p><strong>Seri No:</strong> @Model.SeriNo</p>
+                    <p><strong>Kategori:</strong> @Model.Kategori</p>
+
+                    <form asp-action="ZimmetAta" method="post">
+                        <input type="hidden" name="demirbasId" value="@Model.Id" />
+                        <div class="mb-3">
+                            <label class="form-label">Personel Seçin</label>
+                            <select name="kullaniciId" class="form-select" required>
+                                <option value="">-- Personel Seçiniz --</option>
+                                @foreach (var user in ViewBag.Kullanicilar as List<ardakgulproje.Models.Kullanici>)
+                                {
+                                    <option value="@user.Id">@user.AdSoyad (@user.Eposta)</option>
+                                }
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Zimmetle</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

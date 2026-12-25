@@ -1,0 +1,37 @@
+﻿@model List<ardakgulproje.Models.Demirbas>
+
+@{
+    ViewData["Title"] = "Silinen Demirbaşlar";
+}
+
+<h3>Silinen Demirbaşlar</h3>
+<a href="/Admin/Index" class="btn btn-secondary mb-3">Geri Dön</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Seri No</th>
+            <th>Ad</th>
+            <th>Kategori</th>
+            <th>Silinme Tarihi</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.SeriNo</td>
+                <td>@item.Ad</td>
+                <td>@item.Kategori</td>
+                <td>@(item.DeletedAt?.ToString("dd.MM.yyyy HH:mm"))</td>
+                <td>
+                    <form asp-action="GeriYukle" method="post">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button type="submit" class="btn btn-success btn-sm">Geri Yükle</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

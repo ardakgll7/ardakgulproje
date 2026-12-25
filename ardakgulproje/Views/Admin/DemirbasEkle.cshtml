@@ -1,0 +1,30 @@
+﻿@model ardakgulproje.Models.Demirbas
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Yeni Demirbaş Kaydı</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="DemirbasEkle" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Seri No</label>
+                            <input asp-for="SeriNo" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Demirbaş Adı</label>
+                            <input asp-for="Ad" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Kategori</label>
+                            <input asp-for="Kategori" class="form-control" required placeholder="Örn: Laptop, Monitör, Telefon" />
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Kaydet</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

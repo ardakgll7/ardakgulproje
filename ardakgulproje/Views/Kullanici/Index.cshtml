@@ -1,0 +1,45 @@
+﻿@model IEnumerable<ardakgulproje.Models.Zimmet>
+
+@{
+    ViewData["Title"] = "Üzerimdeki Cihazlar";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Üzerimdeki Zimmetli Cihazlar</h2>
+        <a asp-action="ArizaKayitlarim" class="btn btn-outline-danger">Arıza Kayıtlarım</a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">Üzerinize zimmetlenmiş herhangi bir cihaz bulunmamaktadır.</div>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Seri No</th>
+                    <th>Cihaz Adı</th>
+                    <th>Kategori</th>
+                    <th>Zimmet Tarihi</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Demirbas?.SeriNo</td>
+                        <td>@item.Demirbas?.Ad</td>
+                        <td>@item.Demirbas?.Kategori</td>
+                        <td>@item.ZimmetTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>
+                            <a asp-action="ArizaBildir" asp-route-demirbasId="@item.DemirbasId" class="btn btn-sm btn-warning">Arıza Bildir</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

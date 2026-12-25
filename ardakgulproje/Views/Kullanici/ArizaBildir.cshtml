@@ -1,0 +1,24 @@
+﻿@model ardakgulproje.Models.ArizaKaydi
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0">Arıza / Bakım Bildirimi</h4>
+                </div>
+                <div class="card-body">
+                    <p><strong>Seçilen Cihaz:</strong> @ViewBag.DemirbasAd</p>
+                    <form asp-action="ArizaBildir" method="post">
+                        <input type="hidden" asp-for="DemirbasId" />
+                        <div class="mb-3">
+                            <label class="form-label">Arıza / Sorun Detayı</label>
+                            <textarea asp-for="Aciklama" class="form-control" rows="4" required placeholder="Cihazdaki problemi detaylıca yazınız..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-danger w-100">Arıza Kaydı Oluştur</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
